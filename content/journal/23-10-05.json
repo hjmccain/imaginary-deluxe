@@ -1,0 +1,10 @@
+{
+  "title": "Studio Visit: Mono",
+  "type": "json",
+  "size": "medium",
+  "image": "https://picsum.photos/600/600?random=31",
+  "images": [["https://picsum.photos/600/600?random=31", "An image"], ["https://picsum.photos/600/600?random=31"]],
+  "content": "We visited the Mono studio in Copenhagen to discuss their approach to silence in visual noise.",
+  "date": "2023-10-05",
+  "journalType": "blog"
+}
