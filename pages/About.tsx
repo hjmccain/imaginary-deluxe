@@ -1,29 +1,76 @@
-import React, { useMemo } from "react";
-import { getAboutContent } from "../lib/contentLoader";
-import img1 from "../assets/about/1-000020640028.jpg";
-import img2 from "../assets/about/2-000020630029.jpg";
-import img3 from "../assets/about/3-000020630002.jpg";
-import img4 from "../assets/about/4-vertical-000020630010.jpg";
-import img5 from "../assets/about/5-000020630006.jpg";
+import React, { useMemo, useState } from "react";
 
 const About: React.FC = () => {
-  // const images = [img1, img2, img3, img4, img5];
   const images = import.meta.glob("/assets/about/*.{png,jpg,jpeg,svg}", {
     eager: true,
   });
 
-  console.log(Object.values(images));
+  // Sort images by their numeric prefix (first character of filename)
+  const sortedImages = useMemo(() => {
+    return Object.values(images)
+      .map((obj: any) => obj.default)
+      .sort((a: string, b: string) => {
+        const aFilename = a.split("/").pop() || "";
+        const bFilename = b.split("/").pop() || "";
+        const aNum = parseInt(aFilename.charAt(0)) || 0;
+        const bNum = parseInt(bFilename.charAt(0)) || 0;
+        return aNum - bNum;
+      });
+  }, [images]);
 
-  // Generate random margin-left values (0-150px) for each image
-  const imageMargins = useMemo(() => {
-    return Object.values(images).map(() => Math.floor(Math.random() * 290)); // 0-150px
-  }, []);
+  const firstImage = sortedImages[0];
+
+  // Generate random margin-left values (0-290px) for each image
+  const getImageMargins = () => {
+    return sortedImages.map(() => Math.floor(Math.random() * 290));
+  };
+
+  const [imageMargins, setImageMargins] = useState(getImageMargins());
+
+  const renderImage = (
+    img: string,
+    index: number,
+    isFirst: boolean = false,
+    isMobile: boolean = false
+  ) => (
+    <div
+      key={index}
+      className="block"
+      onClick={() => {
+        setImageMargins(getImageMargins());
+      }}
+      style={{
+        marginLeft:
+          isFirst || isMobile
+            ? Math.floor(Math.random() * 40)
+            : `${imageMargins[index]}px`,
+      }}>
+      <img
+        src={img}
+        alt={`About image ${index + 1}`}
+        className={`${
+          img.includes("vertical")
+            ? isMobile
+              ? "max-w-full"
+              : "max-h-[700px]"
+            : isMobile
+            ? "max-w-full"
+            : "max-w-[700px]"
+        } w-auto h-auto object-contain`}
+      />
+    </div>
+  );
 
   return (
-    <div className="flex min-h-screen relative">
-      {/* Text Section - Sticky */}
-      <div className="max-w-lg ml-[10%] px-4 sm:px-6 lg:px-8 py-20 font-canela-light">
-        <div className="sticky top-48">
+    <div className="flex flex-col lg:flex-row min-h-screen relative">
+      {/* Mobile: First Image Above Text */}
+      <div className="lg:hidden px-4 py-8">
+        {firstImage && renderImage(firstImage, 0, true, true)}
+      </div>
+
+      {/* Text Section */}
+      <div className="max-w-lg mx-auto lg:ml-[10%] lg:mr-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-20 font-canela-light">
+        <div className="lg:sticky lg:top-48">
           <div className="prose prose-zinc prose-lg">
             <div className="space-y-6 text-zinc-600">
               <p className="text-justify">
@@ -77,27 +124,28 @@ const About: React.FC = () => {
         </div>
       </div>
 
-      {/* Images Section - Scrollable */}
-      <div className="flex-1 px-4 sm:px-6 lg:px-8 py-20 overflow-x-hidden -ml-8">
+      {/* Images Section - Desktop: All images on right, Mobile: Other images below text */}
+      <div className="flex-1 px-4 sm:px-6 lg:px-8 py-8 lg:py-20 overflow-x-hidden lg:-ml-8">
         <div className="space-y-4">
-          {Object.values(images).map((obj, index) => {
-            const img = (obj as any).default;
-            console.log(img);
-
+          {/* Desktop: Show all images, Mobile: Show only other images (first image already shown above) */}
+          {sortedImages.map((img, index) => {
+            // On mobile, skip first image (already shown above)
+            if (index === 0) {
+              return (
+                <div key={index} className="hidden lg:block">
+                  {renderImage(img, index, true, false)}
+                </div>
+              );
+            }
+            // On mobile, render without margins and with mobile sizing
             return (
-              <div
-                key={index}
-                className="block"
-                style={{
-                  marginLeft: `${index < 1 ? 0 : `${imageMargins[index]}px`}`,
-                }}>
-                <img
-                  src={img}
-                  alt={`About image ${index + 1}`}
-                  className={`${
-                    img.includes("vertical") ? "max-h-[700px]" : "max-w-[700px]"
-                  } w-auto h-auto object-contain`}
-                />
+              <div key={index}>
+                <div className="lg:hidden">
+                  {renderImage(img, index, false, true)}
+                </div>
+                <div className="hidden lg:block">
+                  {renderImage(img, index, false, false)}
+                </div>
               </div>
             );
           })}

@@ -1,5 +1,5 @@
 {
-  "name": "Minimalist Shop & Grid",
-  "description": "A minimal React app with responsive navigation, a grid layout, and a mock shop integrated with a Netlify function structure.",
+  "name": "Minimalist Shop & Journal",
+  "description": "A minimal React app with responsive navigation, a journal layout, and a mock shop integrated with a Netlify function structure.",
   "requestFramePermissions": []
 }

@@ -1,5 +1,5 @@
 import matter from "gray-matter";
-import { GridItem, EventItem, Product, AboutContent } from "../types";
+import { JournalItem, EventItem, Product, AboutContent } from "../types";
 import aboutData from "../content/about.json";
 
 // Feature flag: set to true to use serverless functions, false for client-side imports
@@ -13,20 +13,20 @@ const productModules = !USE_SERVERLESS
 const eventModules = !USE_SERVERLESS
   ? import.meta.glob("../content/events/evt_*.json", { eager: true })
   : {};
-// Dynamically import all grid files (markdown and JSON)
-const gridModules = import.meta.glob("../content/grid/*.{md,json}", {
+// Dynamically import all journal files (markdown and JSON)
+const journalModules = import.meta.glob("../content/journal/*.{md,json}", {
   eager: true,
   query: "?raw",
   import: "default",
 });
 
-// --- Grid Loader ---
-export const getGridItems = (): GridItem[] => {
-  const items: GridItem[] = [];
+// --- Journal Loader ---
+export const getJournalItems = (): JournalItem[] => {
+  const items: JournalItem[] = [];
 
-  for (const path in gridModules) {
-    const content = gridModules[path] as string;
-    // Extract filename from path (e.g., "../content/grid/23-10-01.md" -> "23-10-01")
+  for (const path in journalModules) {
+    const content = journalModules[path] as string;
+    // Extract filename from path (e.g., "../content/journal/23-10-01.md" -> "23-10-01")
     const filename = path.split("/").pop() || "";
     const id = filename.replace(/\.(md|json)$/, "");
 
@@ -42,6 +42,7 @@ export const getGridItems = (): GridItem[] => {
         image: parsed.data.image,
         date: parsed.data.date,
         content: parsed.content, // The markdown body
+        mediaType: "image",
       });
     } else if (filename.endsWith(".json")) {
       // JSON file
@@ -54,6 +55,8 @@ export const getGridItems = (): GridItem[] => {
         image: parsed.image,
         date: parsed.date,
         content: parsed.content, // The text description
+        mediaType: "text",
+        images: parsed.images,
       });
     }
   }
@@ -66,8 +69,8 @@ export const getGridItems = (): GridItem[] => {
   });
 };
 
-export const getGridItemById = (id: string): GridItem | undefined => {
-  const items = getGridItems();
+export const getJournalItemById = (id: string): JournalItem | undefined => {
+  const items = getJournalItems();
   return items.find((item) => item.id === id);
 };
 
@@ -119,9 +122,4 @@ export const getEvents = async (): Promise<{
 
     return { upcoming, past };
   }
-};
-
-// --- About Loader ---
-export const getAboutContent = (): AboutContent => {
-  return aboutData;
 };

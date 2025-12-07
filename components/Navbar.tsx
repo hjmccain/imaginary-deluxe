@@ -6,7 +6,7 @@ import logo from "../assets/LOGO.png";
 const NAV_ITEMS: NavItem[] = [
   { label: "About", path: "/about" },
   { label: "Shop", path: "/shop" },
-  { label: "Grid", path: "/grid" },
+  { label: "Journal", path: "/journal" },
   { label: "Events", path: "/events" },
 ];
 
@@ -56,7 +56,7 @@ const Navbar: React.FC = () => {
   return (
     <nav className="sticky top-0 z-50 bg-linear-to-b from-white via-white/70 to-transparent font-canela">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-start h-20 items-start">
+        <div className="flex justify-between lg:justify-start h-20 items-start">
           {/* Logo */}
           {location.pathname !== "/" && (
             <div className="shrink-0 flex items-center mr-12 mt-1.5">

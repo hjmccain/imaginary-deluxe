@@ -4,9 +4,9 @@ import Navbar from "./components/Navbar";
 import Landing from "./pages/Landing";
 import About from "./pages/About";
 import Shop from "./pages/Shop";
-import Grid from "./pages/Grid";
-import GridItem from "./pages/GridItem";
+import JournalItem from "./pages/JournalItem";
 import Events from "./pages/Events";
+import Journal from "./pages/Journal";
 
 const App: React.FC = () => {
   return (
@@ -18,8 +18,8 @@ const App: React.FC = () => {
             <Route path="/" element={<Landing />} />
             <Route path="/about" element={<About />} />
             <Route path="/shop" element={<Shop />} />
-            <Route path="/grid" element={<Grid />} />
-            <Route path="/grid/:id" element={<GridItem />} />
+            <Route path="/journal" element={<Journal />} />
+            <Route path="/journal/:id" element={<JournalItem />} />
             <Route path="/events" element={<Events />} />
           </Routes>
         </main>

@@ -12,14 +12,16 @@ export interface NavItem {
   path: string;
 }
 
-export interface GridItem {
+export interface JournalItem {
   id: string;
   title: string;
-  type: 'markdown' | 'json';
-  size: 'small' | 'medium' | 'large'; // Controls grid span
+  type: "markdown" | "json";
+  size: "small" | "medium" | "large"; // Controls journal span
   content: string; // Markdown body or JSON description
+  mediaType: "text" | "image";
   image?: string;
   date?: string;
+  images?: Array<string>;
 }
 
 export interface EventItem {
