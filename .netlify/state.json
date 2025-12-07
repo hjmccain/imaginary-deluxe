@@ -1,0 +1,20 @@
+{
+	"geolocation": {
+		"data": {
+			"city": "Tucson",
+			"country": {
+				"code": "US",
+				"name": "United States"
+			},
+			"subdivision": {
+				"code": "AZ",
+				"name": "Arizona"
+			},
+			"timezone": "America/Phoenix",
+			"latitude": 32.2503,
+			"longitude": -110.945,
+			"postalCode": "85719"
+		},
+		"timestamp": 1764906740975
+	}
+}
