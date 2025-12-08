@@ -20,7 +20,7 @@ const App: React.FC = () => {
             <Route path="/shop" element={<Shop />} />
             <Route path="/journal" element={<Journal />} />
             <Route path="/journal/:id" element={<JournalItem />} />
-            <Route path="/events" element={<Events />} />
+            <Route path="/journal?filter=event" element={<Events />} />
           </Routes>
         </main>
       </div>

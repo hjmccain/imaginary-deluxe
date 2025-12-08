@@ -30,7 +30,11 @@ const getColor = () => {
 
 const Journal: React.FC = () => {
   const allItems = useMemo(() => getJournalItems(), []);
-  const [filter, setFilter] = useState<"TEXT" | "IMAGE" | "NOTHING">("NOTHING");
+  const [filter, setFilter] = useState<"TEXT" | "IMAGE" | "EVENT" | "NOTHING">(
+    "NOTHING"
+  );
+
+  console.log({ filter });
 
   // Filter items based on selected filter
   const items = useMemo(() => {
@@ -44,6 +48,9 @@ const Journal: React.FC = () => {
       if (filter === "IMAGE") {
         return item.mediaType === "image";
       }
+      if (filter === "EVENT") {
+        return item.mediaType === "event";
+      }
       return true;
     });
   }, [allItems, filter]);
@@ -54,9 +61,7 @@ const Journal: React.FC = () => {
 
       {/* Filter Buttons */}
       <div className="flex gap-4 mb-8 justify-center sm:justify-start">
-        <p className="text-sm font-canela-light-italic">
-          View journal entries...
-        </p>
+        <p className="text-sm font-canela-light-italic">View...</p>
         <button
           onClick={() => setFilter("TEXT")}
           className={`text-sm font-canela-light-italic transition-colors ${
@@ -74,6 +79,15 @@ const Journal: React.FC = () => {
               : "text-zinc-500 hover:text-zinc-700 border-b-2 border-transparent"
           }`}>
           OTHER
+        </button>
+        <button
+          onClick={() => setFilter("EVENT")}
+          className={`text-sm font-canela-light-italic transition-colors ${
+            filter === "EVENT"
+              ? "text-black border-b-2 border-black"
+              : "text-zinc-500 hover:text-zinc-700 border-b-2 border-transparent"
+          }`}>
+          EVENTS
         </button>
         <button
           onClick={() => setFilter("NOTHING")}
@@ -114,7 +128,7 @@ const Journal: React.FC = () => {
                 )}
                 <div className="bg-white">
                   <h3 className="text-md text-zinc-900 leading-snug">
-                    {item.title.toUpperCase()}
+                    {item.title && item.title.toUpperCase()}
                   </h3>
                 </div>
               </div>

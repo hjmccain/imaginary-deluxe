@@ -27,6 +27,19 @@ const About: React.FC = () => {
 
   const [imageMargins, setImageMargins] = useState(getImageMargins());
 
+  const getMarginLeft = (
+    isMobile: boolean,
+    isFirst: boolean,
+    index: number
+  ) => {
+    if (isMobile) {
+      return 0;
+    }
+    return isFirst
+      ? Math.floor(Math.random() * 40)
+      : `${imageMargins[index]}px`;
+  };
+
   const renderImage = (
     img: string,
     index: number,
@@ -37,13 +50,10 @@ const About: React.FC = () => {
       key={index}
       className="block"
       onClick={() => {
-        setImageMargins(getImageMargins());
+        !isMobile && setImageMargins(getImageMargins());
       }}
       style={{
-        marginLeft:
-          isFirst || isMobile
-            ? Math.floor(Math.random() * 40)
-            : `${imageMargins[index]}px`,
+        marginLeft: getMarginLeft(isMobile, isFirst, index),
       }}>
       <img
         src={img}
@@ -51,10 +61,10 @@ const About: React.FC = () => {
         className={`${
           img.includes("vertical")
             ? isMobile
-              ? "max-w-full"
+              ? "w-screen"
               : "max-h-[700px]"
             : isMobile
-            ? "max-w-full"
+            ? "w-screen"
             : "max-w-[700px]"
         } w-auto h-auto object-contain`}
       />

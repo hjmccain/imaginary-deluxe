@@ -18,10 +18,10 @@ export interface JournalItem {
   type: "markdown" | "json";
   size: "small" | "medium" | "large"; // Controls journal span
   content: string; // Markdown body or JSON description
-  mediaType: "text" | "image";
+  mediaType: "text" | "image" | "event";
   image?: string;
   date?: string;
-  images?: Array<string>;
+  images?: Array<Array<string>>;
 }
 
 export interface EventItem {

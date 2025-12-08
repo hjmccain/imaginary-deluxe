@@ -1,6 +1,5 @@
 import matter from "gray-matter";
-import { JournalItem, EventItem, Product, AboutContent } from "../types";
-import aboutData from "../content/about.json";
+import { JournalItem, EventItem, Product } from "../types";
 
 // Feature flag: set to true to use serverless functions, false for client-side imports
 const USE_SERVERLESS = import.meta.env.VITE_USE_SERVERLESS === "true";
@@ -32,7 +31,6 @@ export const getJournalItems = (): JournalItem[] => {
 
     if (filename.endsWith(".md")) {
       const parsed = matter(content);
-      console.log(parsed);
 
       items.push({
         id,
@@ -42,7 +40,7 @@ export const getJournalItems = (): JournalItem[] => {
         image: parsed.data.image,
         date: parsed.data.date,
         content: parsed.content, // The markdown body
-        mediaType: "image",
+        mediaType: "text",
       });
     } else if (filename.endsWith(".json")) {
       // JSON file
@@ -55,7 +53,7 @@ export const getJournalItems = (): JournalItem[] => {
         image: parsed.image,
         date: parsed.date,
         content: parsed.content, // The text description
-        mediaType: "text",
+        mediaType: parsed.mediaType || "image",
         images: parsed.images,
       });
     }

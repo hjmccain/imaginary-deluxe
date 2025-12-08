@@ -1,0 +1,10 @@
+{
+  "title": "Lush Dark: Solstice Show",
+  "type": "json",
+  "size": "medium",
+  "image": "../assets/journal/solstice.png",
+  "images": [["../assets/journal/solstice.png"]],
+  "content": "Lush Dark (musical tentacle of IMAGINARY DELUXE) plays a solstice show at Wave Archive.",
+  "date": "2025-12-20",
+  "mediaType": "event"
+}

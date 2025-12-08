@@ -1,0 +1,9 @@
+{
+  "title": "Arcosanti",
+  "type": "json",
+  "size": "medium",
+  "image": "../assets/journal/arcosanti/*Film_003.jpg",
+  "images": [["../assets/journal/arcosanti/*Film_003.jpg"], ["../assets/journal/arcosanti/*Film_004.jpg"], ["../assets/journal/arcosanti/*Film_028.jpg"], ["../assets/journal/arcosanti/Film_022.jpg"], ["../assets/journal/arcosanti/Film_024.jpg"], ["../assets/journal/arcosanti/*Film_030.jpg", "With my beautiful mom and sister."]],
+  "content": "A trip to Arcosanti.",
+  "date": "2023-10-05"
+}

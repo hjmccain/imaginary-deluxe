@@ -31,14 +31,16 @@ const Events: React.FC = () => {
   };
 
   const EventCard = ({ event }: { event: any }) => (
-    <div className="group flex flex-col md:flex-row border-b border-zinc-100 py-8 last:border-0 hover:bg-zinc-50/50 transition-colors">
-      <div className="md:w-32 flex-shrink-0 mb-4 md:mb-0">
+    <div
+      key={event.id}
+      className="group flex flex-col md:flex-row border-b border-zinc-100 py-8 last:border-0 hover:bg-zinc-50/50 transition-colors">
+      <div className="md:w-32 shrink-0 mb-4 md:mb-0">
         <span className="font-mono text-sm text-zinc-500 block">
           {formatDate(event.date)}
         </span>
       </div>
 
-      <div className="flex-grow md:pr-8">
+      <div className="grow md:pr-8">
         <h3 className="text-xl font-medium text-zinc-900 group-hover:text-zinc-600 transition-colors">
           {event.title}
         </h3>
@@ -50,9 +52,9 @@ const Events: React.FC = () => {
         </p>
       </div>
 
-      <div className="mt-6 md:mt-0 flex-shrink-0 w-full md:w-48">
+      <div className="mt-6 md:mt-0 shrink-0 w-full md:w-48">
         {event.imageUrl && (
-          <div className="aspect-[4/3] bg-zinc-100 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+          <div className="aspect-4/3 bg-zinc-100 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
             <img
               src={event.imageUrl}
               alt={event.title}
@@ -87,7 +89,7 @@ const Events: React.FC = () => {
 
       <div className="mb-20">
         {upcoming.length > 0 ? (
-          upcoming.map((event) => <EventCard key={event.id} event={event} />)
+          upcoming.map((event) => <EventCard event={event} />)
         ) : (
           <p className="text-zinc-400 text-sm italic">
             No upcoming events scheduled.
@@ -107,7 +109,7 @@ const Events: React.FC = () => {
           </summary>
           <div className="mt-8 pt-8 border-t border-zinc-100 animate-in slide-in-from-top-4 duration-300 opacity-70">
             {past.map((event) => (
-              <EventCard key={event.id} event={event} />
+              <EventCard event={event} />
             ))}
           </div>
         </details>
