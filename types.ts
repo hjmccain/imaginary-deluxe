@@ -4,7 +4,8 @@ export interface Product {
   price: number; // Price in cents (e.g., 5000 = $50.00) - fetched from Stripe default price
   currency: string; // Currency code (e.g., "USD") - fetched from Stripe
   description?: string;
-  imageUrl?: string;
+  imageUrl?: string; // Deprecated: use imageUrls instead
+  imageUrls?: string[]; // Array of image URLs
 }
 
 export interface NavItem {

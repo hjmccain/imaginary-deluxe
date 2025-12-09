@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { getJournalItems } from "../lib/contentLoader";
 
-const truncate = (str, maxLength) => {
+export const truncate = (str, maxLength) => {
   if (str.length <= maxLength) return str;
 
   // Initial slice

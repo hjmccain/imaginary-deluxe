@@ -11,10 +11,11 @@
 				"name": "Arizona"
 			},
 			"timezone": "America/Phoenix",
-			"latitude": 32.2503,
-			"longitude": -110.945,
-			"postalCode": "85719"
+			"latitude": 32.246,
+			"longitude": -110.9177,
+			"postalCode": "85716"
 		},
-		"timestamp": 1764906740975
-	}
+		"timestamp": 1765258828561
+	},
+	"siteId": "619bb794-bf84-4006-9917-f26744d80369"
 }

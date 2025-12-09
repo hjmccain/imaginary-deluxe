@@ -12,6 +12,7 @@ const ShopItem: React.FC = () => {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [addedToCart, setAddedToCart] = useState<boolean>(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -71,7 +72,9 @@ const ShopItem: React.FC = () => {
   const currentIndex = allProducts.findIndex((p) => p.id === id);
   const prevProduct = currentIndex > 0 ? allProducts[currentIndex - 1] : null;
   const nextProduct =
-    currentIndex < allProducts.length - 1 ? allProducts[currentIndex + 1] : null;
+    currentIndex < allProducts.length - 1
+      ? allProducts[currentIndex + 1]
+      : null;
 
   return (
     <div className="mx-auto px-4 sm:px-6 lg:px-8 py-12 font-canela-light">
@@ -110,17 +113,33 @@ const ShopItem: React.FC = () => {
       {/* Product Detail */}
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
-          {/* Image */}
-          <div className="relative overflow-hidden">
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="w-full h-auto object-cover"
-            />
+          {/* Images - Scrolling column on desktop, click-to-rotate on mobile */}
+          <div className="relative">
+            <div
+              className="cursor-pointer"
+              onClick={() => {
+                const images =
+                  product.imageUrls || [product.imageUrl].filter(Boolean);
+                setCurrentImageIndex((prev) => (prev + 1) % images.length);
+              }}>
+              <img
+                src={
+                  (product.imageUrls || [product.imageUrl])[currentImageIndex]
+                }
+                alt={`${product.name} - Image ${currentImageIndex + 1}`}
+                className="w-full h-auto object-cover"
+              />
+              {/* Image counter for mobile */}
+              {product.imageUrls && product.imageUrls.length > 1 && (
+                <div className="text-center text-xs text-zinc-400 mt-2">
+                  {currentImageIndex + 1} / {product.imageUrls.length}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Details */}
-          <div className="flex flex-col justify-center">
+          {/* Details - Sticky on desktop */}
+          <div className="md:sticky md:top-18 md:self-start flex flex-col justify-center">
             <h1 className="text-2xl sm:text-4xl tracking-tight text-zinc-900 mb-4 font-canela-light-italic">
               {product.name.toUpperCase()}
             </h1>
