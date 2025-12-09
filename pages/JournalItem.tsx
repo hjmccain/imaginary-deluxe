@@ -2,6 +2,17 @@ import React, { useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { getJournalItems } from "../lib/contentLoader";
 
+function safeDateString(value) {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return "";
+
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  const y = d.getFullYear();
+
+  return `${m}/${day}/${y}`;
+}
+
 const JournalItem: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -108,16 +119,18 @@ const JournalItem: React.FC = () => {
     return processTextContent(item.content, item.mediaType);
   }, [item.content, item.mediaType]);
 
-  // Render for text mediaType - two column layout
-  if (item.mediaType === "text") {
-    return (
-      <div className="min-h-screen font-canela-light">
-        {/* Nav Controls */}
-        <div className="flex justify-between items-center px-4 sm:px-6 lg:px-8 py-8 text-sm font-medium font-canela-light-italic">
+  return (
+    <div className="flex justify-start overflow-hidden">
+      <div className="max-w-[340px] w-[30vw] mt-[145px] ml-10 overflow-clip">
+        {item.mediaType === "text" && item.image && <img src={item.image} />}
+      </div>
+      <div className="w-2xl px-4 sm:px-6 lg:px-8 py-12 font-canela-light">
+        {/* Nav Controls - above all content */}
+        <div className="flex justify-between items-center mb-12 text-xs font-mono">
           <Link
             to="/journal"
             className="text-zinc-400 hover:text-black transition-colors">
-            &larr; Journal
+            &larr; Back to entries
           </Link>
           <div className="flex space-x-6">
             <button
@@ -144,158 +157,61 @@ const JournalItem: React.FC = () => {
           </div>
         </div>
 
-        <article className="flex flex-col lg:flex-row animate-in fade-in duration-500">
-          {/* Left Column - Image */}
-          <div className="lg:w-1/2 lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden">
-            {item.image && (
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover"
-              />
-            )}
-          </div>
+        <article className="animate-in fade-in duration-500">
+          <header className="mb-8">
+            <div className="text-xs font-mono text-zinc-400 mb-2 uppercase tracking-widest">
+              {safeDateString(item.date)}
+            </div>
+            <h1 className="text-2xl sm:text-4xl tracking-tight text-zinc-900">
+              {item.title}
+            </h1>
+          </header>
 
-          {/* Right Column - Text Content */}
-          <div className="lg:w-1/2 px-4 sm:px-6 lg:px-12 py-8 lg:py-12">
-            <header className="mb-8">
-              <div className="text-xs font-mono text-zinc-400 mb-4 uppercase tracking-widest">
-                {item.date instanceof Date
-                  ? item.date.toLocaleDateString()
-                  : item.date}
-              </div>
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 mb-8">
-                {item.title}
-              </h1>
-            </header>
-
-            <div className="prose prose-lg text-black">
+          {/* For text mediaType - centered text content, no image */}
+          {item.mediaType === "text" ? (
+            <div className="prose prose-lg mx-auto mb-8 text-black">
               <div className="whitespace-pre-line text-zinc-600 leading-relaxed">
                 {processedContent}
               </div>
             </div>
-
-            {/* Images array display - single column */}
-            {item.images && item.images.length > 0 && (
-              <div className="flex flex-col gap-6 mt-8">
-                {item.images.map((imageArray, idx) => {
-                  const imgSrc = imageArray[0];
-                  const caption = imageArray[1];
-                  return (
-                    <div key={idx} className="flex flex-col">
-                      <img
-                        src={imgSrc}
-                        alt={caption || `Image ${idx + 1}`}
-                        className="w-full h-auto object-cover"
-                      />
-                      {caption && (
-                        <p className="text-sm text-zinc-600 mt-3 font-canela-light-italic">
-                          {caption}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+          ) : (
+            <>
+              {/* Images array display - center aligned */}
+              {item.content && (
+                <div className="prose prose-lg mx-auto mb-8 text-black mt-8 font-canela-light-italic">
+                  <div className="whitespace-pre-line text-zinc-600 leading-relaxed">
+                    {item.content}
+                  </div>
+                </div>
+              )}
+              {item.images && item.images.length > 0 && (
+                <div className="flex flex-col gap-6 items-center">
+                  {item.images.map((imageArray, idx) => {
+                    const imgSrc = imageArray[0];
+                    const caption = imageArray[1];
+                    return (
+                      <div
+                        key={idx}
+                        className="flex flex-col items-center max-w-full">
+                        <img
+                          src={imgSrc}
+                          alt={caption || `Image ${idx + 1}`}
+                          className="max-w-full h-auto object-cover"
+                        />
+                        {caption && (
+                          <p className="text-sm text-zinc-600 mt-3 font-canela-light-italic text-center">
+                            {caption}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
         </article>
       </div>
-    );
-  }
-
-  // Render for other mediaTypes - center aligned layout
-  return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-canela-light">
-      {/* Nav Controls */}
-      <div className="flex justify-between items-center mb-12 text-sm font-medium font-canela-light-italic">
-        <Link
-          to="/journal"
-          className="text-zinc-400 hover:text-black transition-colors">
-          &larr; Journal
-        </Link>
-        <div className="flex space-x-6">
-          <button
-            onClick={() => prevItem && navigate(`/journal/${prevItem.id}`)}
-            disabled={!prevItem}
-            className={`transition-colors ${
-              prevItem
-                ? "hover:text-black cursor-pointer"
-                : "text-zinc-300 cursor-not-allowed"
-            }`}>
-            Previous
-          </button>
-          <span className="text-zinc-200">|</span>
-          <button
-            onClick={() => nextItem && navigate(`/journal/${nextItem.id}`)}
-            disabled={!nextItem}
-            className={`transition-colors ${
-              nextItem
-                ? "hover:text-black cursor-pointer"
-                : "text-zinc-300 cursor-not-allowed"
-            }`}>
-            Next
-          </button>
-        </div>
-      </div>
-
-      <article className="animate-in fade-in duration-500">
-        <header className="mb-8 text-center">
-          <div className="text-xs font-mono text-zinc-400 mb-2 uppercase tracking-widest">
-            {item.date instanceof Date
-              ? item.date.toLocaleDateString()
-              : item.date}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900">
-            {item.title}
-          </h1>
-        </header>
-
-        {/* Center aligned images */}
-        {item.image && (
-          <div className="mb-8 flex justify-center">
-            <img
-              src={item.image}
-              alt={item.title}
-              className="max-w-full h-auto object-cover"
-            />
-          </div>
-        )}
-
-        {/* Images array display - center aligned */}
-        {item.images && item.images.length > 0 && (
-          <div className="flex flex-col gap-6 items-center">
-            {item.images.map((imageArray, idx) => {
-              const imgSrc = imageArray[0];
-              const caption = imageArray[1];
-              return (
-                <div
-                  key={idx}
-                  className="flex flex-col items-center max-w-full">
-                  <img
-                    src={imgSrc}
-                    alt={caption || `Image ${idx + 1}`}
-                    className="max-w-full h-auto object-cover"
-                  />
-                  {caption && (
-                    <p className="text-sm text-zinc-600 mt-3 font-canela-light-italic text-center">
-                      {caption}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {item.content && (
-          <div className="prose prose-lg mx-auto mb-8 text-black mt-8">
-            <div className="whitespace-pre-line text-zinc-600 leading-relaxed">
-              {item.content}
-            </div>
-          </div>
-        )}
-      </article>
     </div>
   );
 };

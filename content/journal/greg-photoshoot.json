@@ -3,7 +3,7 @@
   "type": "json",
   "size": "medium",
   "image": "../assets/journal/greg-photoshoot/*Film_008.jpg",
-  "images": [["../assets/journal/greg-photoshoot/*Film_013.jpg"], ["../assets/journal/greg-photoshoot/*Film_014.jpg"], ["../assets/journal/greg-photoshoot/*Film_015.jpg"], ["../assets/journal/greg-photoshoot/*Film_008.jpg"], ["../assets/journal/greg-photoshoot/Film_009.jpg"],["../assets/journal/greg-photoshoot/*Film_018.jpg"],["../assets/journal/greg-photoshoot/*Film_019.jpg"],["../assets/journal/greg-photoshoot/*Film_020.jpg"],["../assets/journal/greg-photoshoot/*Film_021.jpg"],["../assets/journal/greg-photoshoot/*Film_022.jpg"],["../assets/journal/greg-photoshoot/*Film_023.jpg"]],
+  "images": [["../assets/journal/greg-photoshoot/*Film_015.jpg"], ["../assets/journal/greg-photoshoot/*Film_014.jpg"], ["../assets/journal/greg-photoshoot/*Film_013.jpg"],  ["../assets/journal/greg-photoshoot/*Film_008.jpg"], ["../assets/journal/greg-photoshoot/Film_009.jpg"],["../assets/journal/greg-photoshoot/*Film_018.jpg"],["../assets/journal/greg-photoshoot/*Film_019.jpg"],["../assets/journal/greg-photoshoot/*Film_021.jpg"],["../assets/journal/greg-photoshoot/*Film_020.jpg"],["../assets/journal/greg-photoshoot/*Film_022.jpg"],["../assets/journal/greg-photoshoot/*Film_023.jpg"]],
   "content": "Greg in the desert modeling some custom POETRY IS PROTECTION FROM THE VOID shirts.",
   "date": "2025-04-05"
 }
