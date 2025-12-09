@@ -1,8 +1,0 @@
-{
-  "id": "prod_005",
-  "name": "Brass Pen",
-  "price": 6500,
-  "currency": "USD",
-  "description": "Solid brass that develops a patina over time.",
-  "imageUrl": "https://picsum.photos/400/500?random=14"
-}

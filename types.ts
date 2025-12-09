@@ -1,8 +1,8 @@
 export interface Product {
-  id: string;
+  id: string; // Stripe Product ID (e.g., prod_xxx)
   name: string;
-  price: number;
-  currency: string;
+  price: number; // Price in cents (e.g., 5000 = $50.00) - fetched from Stripe default price
+  currency: string; // Currency code (e.g., "USD") - fetched from Stripe
   description?: string;
   imageUrl?: string;
 }

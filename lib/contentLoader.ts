@@ -74,20 +74,30 @@ export const getJournalItemById = (id: string): JournalItem | undefined => {
 
 // --- Shop Loader ---
 export const getProducts = async (): Promise<Product[]> => {
-  if (USE_SERVERLESS) {
-    // Fetch from serverless function
-    const response = await fetch("/.netlify/functions/get-products");
-    if (!response.ok) throw new Error("Failed to fetch products");
-    return await response.json();
-  } else {
-    // Client-side import
-    const products: Product[] = [];
-    for (const path in productModules) {
-      const module = productModules[path] as any;
-      products.push(module.default || module);
+  console.log("running");
+
+  // Always fetch from serverless function to get Stripe pricing
+  // This ensures prices are always up-to-date with Stripe
+  const response = await fetch("/.netlify/functions/get-products-with-prices");
+  console.log({ response });
+
+  if (!response.ok) {
+    // Fallback to local products if Stripe fetch fails
+    console.warn(
+      "Failed to fetch products with Stripe prices, using local data"
+    );
+    if (!USE_SERVERLESS) {
+      const products: Product[] = [];
+      for (const path in productModules) {
+        const module = productModules[path] as any;
+        products.push(module.default || module);
+      }
+      return products;
     }
-    return products;
+    throw new Error("Failed to fetch products");
   }
+
+  return await response.json();
 };
 
 // --- Events Loader ---

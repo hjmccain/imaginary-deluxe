@@ -1,5 +1,5 @@
 {
-  "name": "imaginary_deluxe",
+  "name": "imaginary-deluxe",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -20,11 +20,13 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router": "6.22.3",
-    "react-router-dom": "6.22.3"
+    "react-router-dom": "6.22.3",
+    "stripe": "^20.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^22.14.0",
+    "@types/stripe": "^8.0.416",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.22",
     "esbuild": "^0.27.1",

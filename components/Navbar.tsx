@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { NavItem } from "../types";
+import { useCart } from "../context/CartContext";
 import logo from "../assets/LOGO.png";
 
 const NAV_ITEMS: NavItem[] = [
@@ -19,7 +20,7 @@ const getLinkClass = (isActive: boolean, isMobile: boolean) => {
         : "text-zinc-500 hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-700"
     }`;
   }
-  return `relative inline-flex items-center px-1 pt-1 pb-2 text-2xl font-medium transition-colors duration-200 ${
+  return `relative inline-flex items-center px-1 pt-1 pb-2 mr-10 text-2xl font-medium transition-colors duration-200 ${
     isActive ? "text-black" : "text-zinc-500 hover:text-zinc-700"
   }`;
 };
@@ -49,6 +50,7 @@ const NavLinkWithCircle: React.FC<{ item: NavItem }> = ({ item }) => {
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { cartCount } = useCart();
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
@@ -65,10 +67,34 @@ const Navbar: React.FC = () => {
       )}
 
       {/* Desktop Menu */}
-      <div className="hidden sm:flex sm:space-x-12 mt-1">
-        {NAV_ITEMS.map((item) => (
-          <NavLinkWithCircle key={item.path} item={item} />
-        ))}
+      <div className="hidden sm:flex sm:space-x-12 mt-1 w-full justify-between">
+        <div className="grow-10">
+          {NAV_ITEMS.map((item) => (
+            <NavLinkWithCircle key={item.path} item={item} />
+          ))}
+        </div>
+        {/* Cart Icon */}
+        <Link
+          to="/cart"
+          className={`align-self-end relative inline-flex items-center px-1 pt-1 pb-2 text-2xl font-medium transition-colors duration-200 ${
+            location.pathname === "/cart"
+              ? "text-black"
+              : "text-zinc-500 hover:text-zinc-700"
+          }`}>
+          CART
+          {cartCount > 0 && (
+            <span className="absolute -top-1 -right-2 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-mono">
+              {cartCount}
+            </span>
+          )}
+          <span
+            className={`absolute bottom-3.5 -left-2.5 w-2 h-2 rounded-full border-1 transition-colors duration-200 ${
+              location.pathname === "/cart"
+                ? "border-black bg-black"
+                : "bg-transparent"
+            }`}
+          />
+        </Link>
       </div>
 
       {/* Mobile Menu Button */}
@@ -143,6 +169,16 @@ const Navbar: React.FC = () => {
                 {item.label}
               </NavLink>
             ))}
+            <Link
+              to="/cart"
+              onClick={closeMenu}
+              className={`block pl-3 pr-4 py-2 text-base font-medium transition-colors ${
+                location.pathname === "/cart"
+                  ? "bg-zinc-50 text-black"
+                  : "text-zinc-500 hover:bg-zinc-50 hover:border-zinc-300 hover:text-zinc-700"
+              }`}>
+              Cart {cartCount > 0 && `(${cartCount})`}
+            </Link>
           </div>
         </div>
       )}

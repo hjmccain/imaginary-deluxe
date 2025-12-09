@@ -9,8 +9,8 @@ const Landing: React.FC = () => {
   const repeatedText = scrollText.toUpperCase().repeat(20);
 
   return (
-    <div>
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center -mt-18 xl:ml-24">
+    <div className="md:overflow-y-clip">
+      <div className="mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center -mt-18 xl:ml-24 ">
         <NavLink key={"about"} to={"/about"}>
           <img
             src={logo}
